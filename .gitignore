@@ -1,0 +1,12 @@
+# Java / Maven compiled files (rebuilt automatically in the cloud)
+backend/target/
+*.jar
+
+# Secret environment files (NEVER put passwords on GitHub)
+.env
+.env*.local
+
+# Editor / OS junk
+.idea/
+.vscode/
+.DS_Store

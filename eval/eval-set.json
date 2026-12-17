@@ -1,0 +1,50 @@
+[
+    {
+        "question": "What should we do for a Severity 1 incident?",
+        "expectedFile": "team-handbook.md",
+        "expectedPage": 1,
+        "mustContain": [
+            "PagerDuty",
+            "5 minutes",
+            "#inc-sev1"
+        ],
+        "shouldAnswer": true
+    },
+    {
+        "question": "What is our refund policy for hardware purchases?",
+        "expectedFile": null,
+        "expectedPage": null,
+        "mustContain": [
+            "could not find"
+        ],
+        "shouldAnswer": false
+    },
+    {
+        "question": "why rag are important for our project",
+        "expectedFile": "team-handbook.md",
+        "expectedPage": 1,
+        "mustContain": [
+            "pgvector",
+            "citations"
+        ],
+        "shouldAnswer": true
+    },
+    {
+        "question": "what is my name?",
+        "expectedFile": null,
+        "expectedPage": null,
+        "mustContain": [
+            "could not find"
+        ],
+        "shouldAnswer": false
+    },
+    {
+        "question": "What is the capital of France?",
+        "expectedFile": null,
+        "expectedPage": null,
+        "mustContain": [
+            "could not find"
+        ],
+        "shouldAnswer": false
+    }
+]

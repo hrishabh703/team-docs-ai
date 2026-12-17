@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: team-docs-db
+    ports:
+      - "5434:5432" # Maps port 5434 on your PC to 5432 inside the box
+    environment:
+      POSTGRES_DB: team_docs
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Keeps your data even if you stop Docker
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: team-docs-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama # Keeps downloaded AI models so you only download once
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: team-docs-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Lets container reach Spring Boot on port 8081
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: team-docs-grafana
+    ports:
+      - "3005:3000" # Opened on 3005 so Next.js keeps 3000
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+
+volumes:
+  pgdata:
+  ollama_data:
